@@ -1,0 +1,7 @@
+<view class="pad">
+  <view class="label">别名</view>
+  <input class="field" maxlength="20" value="{{alias}}" bindinput="alias" />
+  <view class="date"><text>出发日期</text><picker mode="date" value="{{start}}" bindchange="start"><view>{{start || '不限'}}</view></picker></view>
+  <view class="date"><text>返程日期</text><picker mode="date" value="{{end}}" bindchange="end"><view>{{end || '不限'}}</view></picker></view>
+  <button class="btn primary" bindtap="save">保存</button>
+</view>

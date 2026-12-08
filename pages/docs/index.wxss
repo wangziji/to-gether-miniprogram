@@ -1,0 +1,4 @@
+.row { display: flex; justify-content: space-between; padding: 28rpx 32rpx; border-top: 1rpx solid #eceef1; }
+.row:first-child { border-top: none; }
+.card { margin-top: 24rpx; }
+.foot { padding: 24rpx 40rpx; }

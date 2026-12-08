@@ -1,0 +1,14 @@
+<view class="skill">
+  <picker mode="selector" range="{{trips}}" value="{{tripIndex}}" bindchange="change">
+    <view class="pick">当前行程：{{trips[tripIndex]}} ▾</view>
+  </picker>
+  <scroll-view class="log" scroll-y scroll-into-view="{{anchor}}">
+    <view id="m{{item.i}}" class="msg {{item.from}}" wx:for="{{log}}" wx:key="i">
+      <view class="file" wx:if="{{item.files}}">📎 {{item.files}}</view>
+      <text class="bubble">{{item.text}}</text>
+    </view>
+  </scroll-view>
+  <view class="quick">
+    <view class="q {{item.primary ? 'primary' : ''}}" wx:for="{{quick}}" wx:key="k" data-k="{{item.k}}" bindtap="act">{{item.text}}</view>
+  </view>
+</view>

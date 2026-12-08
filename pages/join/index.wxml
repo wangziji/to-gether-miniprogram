@@ -1,0 +1,15 @@
+<view class="pad" wx:if="{{!confirm}}">
+  <view class="label">输入领队给你的 6 位 CODE</view>
+  <input class="field code" maxlength="8" value="{{code}}" bindinput="input" placeholder="例如 K7Q9MD" />
+  <view class="msg {{err ? 'err' : ''}}">{{msg}}</view>
+  <view class="hint">可试：K7Q9MD、H3M8TP、P4X2NB、D9W2RS、F8V6YA</view>
+</view>
+<view class="pad" wx:else>
+  <view class="alias">{{alias}}</view>
+  <view class="hint">{{by}}</view>
+  <view class="hint">{{meta}}</view>
+  <block wx:if="{{needNick}}">
+    <input class="field gap" placeholder="怎么称呼你？可以留空" maxlength="12" value="{{nick}}" bindinput="nick" />
+  </block>
+  <button class="btn primary" bindtap="join">加入行程</button>
+</view>

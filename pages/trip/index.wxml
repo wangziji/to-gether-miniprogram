@@ -1,0 +1,152 @@
+<view class="trip" wx:if="{{!missing}}">
+  <view class="subhead">
+    <text class="range">{{range}}</text>
+    <view class="avs" bindtap="members">
+      <view class="av sm" wx:for="{{avatars}}" wx:key="letter" style="background:{{item.color}}">{{item.letter}}</view>
+      <view class="av sm more" wx:if="{{more}}">{{more}}</view>
+    </view>
+    <view class="more-btn" bindtap="menu">···</view>
+  </view>
+  <view class="bar {{barKind}}" wx:if="{{bar}}" bindtap="refresh">{{bar}}</view>
+  <view class="seg">
+    <view class="{{seg === 'list' ? 'on' : ''}}" data-seg="list" bindtap="seg">清单</view>
+    <view class="{{seg === 'plan' ? 'on' : ''}}" data-seg="plan" bindtap="seg">行程</view>
+  </view>
+
+  <block wx:if="{{seg === 'list'}}">
+    <view class="empty" wx:if="{{listEmpty}}">{{leader ? '还没有准备项。可以自己加，也可以让助手从机票和酒店里整理出来。' : '领队还没写下要准备的东西。'}}</view>
+    <block wx:for="{{groups}}" wx:key="name">
+      <view class="group">{{item.name}}</view>
+      <view class="card">
+        <view class="ck" wx:for="{{item.items}}" wx:for-item="c" wx:key="id">
+          <view class="ck-row" data-id="{{c.id}}" bindtap="check">
+            <view class="box {{c.on ? 'on' : ''}}">{{c.on ? '✓' : ''}}</view>
+            <view class="ck-main">
+              <view>{{c.name}}</view>
+              <view class="hint" wx:if="{{c.note}}">{{c.note}}</view>
+              <view class="hint" wx:if="{{c.by}}">{{c.by}}</view>
+            </view>
+            <view class="count" data-id="{{c.id}}" catchtap="who">{{c.suggest ? '建议 · ' : ''}}{{c.count}}</view>
+          </view>
+          <view class="who" wx:if="{{whoId === c.id}}">
+            <text wx:for="{{c.people}}" wx:for-item="p" wx:key="name">{{p.on ? '✓' : '○'}} {{p.name}}</text>
+          </view>
+          <view class="del" wx:if="{{c.canDel}}" data-id="{{c.id}}" data-name="{{c.name}}" bindtap="delItem">删除</view>
+        </view>
+      </view>
+    </block>
+    <button class="btn" bindtap="addItem">+ 添加一项</button>
+  </block>
+
+  <block wx:else>
+    <scroll-view class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chip {{item.on ? 'on' : ''}}" wx:for="{{chips}}" wx:key="date" data-day="{{item.date}}" bindtap="day" style="border-bottom-color:{{item.color}}">
+        <text class="chip-top">{{item.top}}</text>
+        <text class="chip-sub">{{item.sub}}</text>
+        <view class="dot" wx:if="{{item.dot}}"></view>
+      </view>
+    </scroll-view>
+    <view class="summary" wx:if="{{summary}}" bindtap="hints"><view class="dot"></view><text>{{summary}}</text><text class="arr">›</text></view>
+    <map
+      wx:if="{{hasMap}}"
+      id="tripMap"
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      include-points="{{includePoints}}"
+      bindmarkertap="onMarker"
+      enable-scroll
+      enable-zoom
+    ></map>
+    <view class="rows">
+      <block wx:for="{{rows}}" wx:key="index">
+        <view class="guide-card" wx:if="{{item.type === 'guide'}}" data-gid="{{item.gid}}" bindtap="guide">
+          <view class="guide-title">{{item.title}}</view>
+          <view class="hint">{{item.line}}</view>
+        </view>
+        <view class="hint-row" wx:elif="{{item.type === 'hint'}}">
+          <view class="dot {{item.kind}}"></view>
+          <view class="hint-text">
+            <view>{{item.text}}</view>
+            <view class="hint" wx:if="{{item.note}}">{{item.note}}</view>
+          </view>
+          <view class="dismiss" data-hid="{{item.hid}}" catchtap="dismiss">先这样</view>
+        </view>
+        <view class="day-row" wx:elif="{{item.type === 'day'}}" data-day="{{item.date}}" bindtap="day">
+          <view class="day-dot" style="background:{{item.color}}"></view>
+          <text class="day-title">{{item.title}}</text>
+          <text class="hint">{{item.sub}}</text>
+          <text class="hint">{{item.n}}</text>
+        </view>
+        <view class="entry" wx:elif="{{item.type === 'entry'}}" data-eid="{{item.eid}}" bindtap="entry" style="border-left-color:{{item.color}}">
+          <view class="time">{{item.time}}<text class="tz" wx:if="{{item.tz}}">{{item.tz}}</text></view>
+          <view class="entry-main">
+            <view><text class="label">{{item.label}}</text> {{item.title}}</view>
+            <view class="hint" wx:if="{{item.sub}}">{{item.sub}}</view>
+            <text class="tag" wx:if="{{item.noPlace}}">暂无位置</text>
+          </view>
+          <view
+            class="nav-btn"
+            wx:if="{{item.nav}}"
+            catchtap="nav"
+            data-lat="{{item.nav.latitude}}"
+            data-lng="{{item.nav.longitude}}"
+            data-name="{{item.nav.name}}"
+            aria-label="导航"
+          >
+            <image src="/images/nav.png" mode="aspectFit" />
+          </view>
+        </view>
+        <view class="empty" wx:elif="{{item.type === 'empty'}}">{{item.text}}</view>
+      </block>
+    </view>
+  </block>
+</view>
+<view class="empty" wx:else>{{missing}}</view>
+
+<view class="mask" wx:if="{{detail}}" bindtap="closeDetail">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <view>
+        <view class="sheet-type">{{detail.type}}</view>
+        <view class="sheet-title">{{detail.title}}</view>
+      </view>
+      <view
+        class="nav-btn"
+        wx:if="{{detail.nav}}"
+        data-lat="{{detail.nav.latitude}}"
+        data-lng="{{detail.nav.longitude}}"
+        data-name="{{detail.nav.name}}"
+        catchtap="nav"
+        aria-label="导航"
+      >
+        <image src="/images/nav.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="drow" wx:for="{{detail.rows}}" wx:key="k">
+      <text class="dk">{{item.k}}</text>
+      <text class="dv">{{item.val}}</text>
+      <text class="mini" wx:if="{{item.copy}}" data-text="{{item.val}}" catchtap="copy">复制</text>
+    </view>
+    <view class="dactions" wx:if="{{detail.showOriginal}}">
+      <button class="btn" data-file="{{detail.file}}" catchtap="original">查看原件</button>
+    </view>
+    <button class="btn text" bindtap="closeDetail">关闭</button>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{adding}}" bindtap="closeAdd">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-title">添加一项</view>
+    <input class="field" placeholder="名称，例如：充电宝" maxlength="30" value="{{addName}}" bindinput="addName" />
+    <input class="field gap" placeholder="备注（可选）" maxlength="100" value="{{addNote}}" bindinput="addNote" />
+    <view class="seg small">
+      <view class="{{addGroup === '证件' ? 'on' : ''}}" data-g="证件" bindtap="addGroup">证件</view>
+      <view class="{{addGroup === '预订' ? 'on' : ''}}" data-g="预订" bindtap="addGroup">预订</view>
+      <view class="{{addGroup === '物品' ? 'on' : ''}}" data-g="物品" bindtap="addGroup">物品</view>
+    </view>
+    <button class="btn primary" bindtap="saveItem">添加</button>
+  </view>
+</view>

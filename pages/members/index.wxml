@@ -1,0 +1,17 @@
+<view class="mem-head">
+  <text>CODE {{code}}</text>
+  <text class="mini" bindtap="copy">复制</text>
+</view>
+<view class="card">
+  <view class="row" wx:for="{{rows}}" wx:key="uid">
+    <view class="av" style="background:{{item.color}}">{{item.letter}}</view>
+    <view class="main">
+      <view>{{item.name}}</view>
+      <view class="hint" wx:if="{{item.trav}}">{{item.trav}}</view>
+    </view>
+    <text wx:if="{{item.isLeader}}">领队</text>
+    <text class="out" wx:if="{{item.canRemove}}" data-uid="{{item.uid}}" data-name="{{item.name}}" bindtap="remove">移出</text>
+  </view>
+</view>
+<button class="btn danger" wx:if="{{!leader}}" bindtap="exit">退出行程</button>
+<view class="hint foot">点右上角可以把这个行程发给微信好友。卡片里只有 CODE，没有领队密钥。</view>

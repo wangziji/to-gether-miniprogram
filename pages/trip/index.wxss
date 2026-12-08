@@ -1,0 +1,66 @@
+.subhead { display: flex; align-items: center; gap: 16rpx; padding: 16rpx 32rpx; background: #ffffff; }
+.range { flex: 1; font-size: 26rpx; color: #4b5563; }
+.avs { display: flex; }
+.more { background: #d1d5db; color: #374151; }
+.more-btn { width: 72rpx; height: 56rpx; line-height: 52rpx; text-align: center; border: 1rpx solid #e5e7eb; border-radius: 28rpx; font-weight: 700; }
+.seg { display: flex; margin: 16rpx 32rpx; background: #e9ebee; border-radius: 20rpx; padding: 6rpx; }
+.seg view { flex: 1; text-align: center; line-height: 64rpx; border-radius: 16rpx; color: #4b5563; }
+.seg view.on { background: #ffffff; color: #111111; font-weight: 600; }
+.seg.small { margin: 24rpx 0; }
+.chips { white-space: nowrap; padding: 0 24rpx 12rpx; }
+.chip { position: relative; display: inline-flex; flex-direction: column; min-width: 140rpx; margin-right: 16rpx; padding: 12rpx 20rpx 18rpx; background: #ffffff; border-radius: 20rpx; border-bottom: 6rpx solid #111111; vertical-align: top; }
+.chip.on { background: #111111; color: #ffffff; }
+.chip-top { font-size: 26rpx; font-weight: 600; }
+.chip-sub { font-size: 22rpx; color: #6b7280; max-width: 180rpx; overflow: hidden; }
+.chip.on .chip-sub { color: #d1d5db; }
+.dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #d99a00; }
+.chip .dot { position: absolute; top: 12rpx; right: 12rpx; }
+.summary { display: flex; align-items: center; gap: 12rpx; margin: 0 32rpx 16rpx; padding: 16rpx 24rpx; background: #ffffff; border-radius: 16rpx; font-size: 26rpx; }
+.summary text { flex: 1; }
+.arr { flex: none !important; color: #9ca3af; }
+.map { width: 100%; height: 460rpx; }
+.guide-card { margin: 16rpx 32rpx; padding: 24rpx; background: #eef3fe; border-left: 8rpx solid #2f6fed; border-radius: 16rpx; }
+.guide-title { color: #1d4fc4; font-weight: 600; }
+.hint-row { display: flex; gap: 16rpx; align-items: flex-start; padding: 20rpx 32rpx; background: #ffffff; border-bottom: 1rpx solid #eceef1; }
+.hint-text { flex: 1; }
+.dismiss { font-size: 24rpx; color: #4b5563; }
+.dot.care { background: #9ca3af; }
+.day-row { display: flex; align-items: center; gap: 16rpx; padding: 24rpx 32rpx; background: #ffffff; border-bottom: 1rpx solid #eceef1; }
+.day-dot { width: 16rpx; height: 16rpx; border-radius: 50%; }
+.day-title { width: 220rpx; font-weight: 600; }
+.entry { display: flex; gap: 16rpx; padding: 20rpx 32rpx; background: #ffffff; border-bottom: 1rpx solid #eceef1; border-left: 6rpx solid #111111; }
+.time { width: 120rpx; font-weight: 600; font-size: 26rpx; }
+.tz { display: block; font-size: 20rpx; color: #9ca3af; font-weight: 400; }
+.entry-main { flex: 1; min-width: 0; }
+.nav-btn {
+  flex: none;
+  align-self: center;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-btn image { width: 40rpx; height: 40rpx; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24rpx; }
+.sheet-head .sheet-title { margin-bottom: 0; }
+.label { color: #4b5563; margin-right: 8rpx; }
+.tag { display: inline-block; margin-top: 8rpx; padding: 2rpx 10rpx; background: #f1f2f4; color: #4b5563; font-size: 22rpx; border-radius: 8rpx; }
+.ck { background: #ffffff; }
+.ck-row { display: flex; gap: 20rpx; padding: 28rpx 32rpx 8rpx; align-items: flex-start; }
+.box { width: 40rpx; height: 40rpx; border-radius: 50%; border: 3rpx solid #c3c7ce; text-align: center; line-height: 40rpx; color: #ffffff; font-size: 24rpx; }
+.box.on { background: #111111; border-color: #111111; }
+.ck-main { flex: 1; }
+.count { font-size: 22rpx; color: #4b5563; max-width: 200rpx; text-align: right; }
+.who { display: flex; flex-wrap: wrap; gap: 12rpx 24rpx; padding: 0 32rpx 16rpx 92rpx; font-size: 24rpx; color: #4b5563; }
+.del { margin: 0 32rpx 16rpx; color: #e5484d; font-size: 24rpx; }
+.mask { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; background: #ffffff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx 32rpx 64rpx; max-height: 80vh; overflow: auto; }
+.sheet-type { font-size: 24rpx; color: #9ca3af; }
+.sheet-title { font-size: 36rpx; font-weight: 600; margin: 8rpx 0 24rpx; }
+.drow { display: flex; gap: 16rpx; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #eceef1; }
+.dk { width: 140rpx; color: #4b5563; }
+.dv { flex: 1; }
+.dactions .btn { margin: 24rpx 0 0; }
+.gap { margin-top: 16rpx; }
+.rows { padding-bottom: 48rpx; }

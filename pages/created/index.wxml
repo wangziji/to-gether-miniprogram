@@ -1,0 +1,17 @@
+<view class="title">{{alias}} 已创建</view>
+<view class="card block">
+  <view class="hint">加入 CODE</view>
+  <view class="code">{{code}}</view>
+  <text class="mini" bindtap="copyCode">复制</text>
+  <button class="btn primary" open-type="share">分享给微信好友</button>
+</view>
+<view class="card block">
+  <view class="hint">领队密钥</view>
+  <view class="key">{{show ? key : '••••-••••-••••'}}</view>
+  <text class="mini" bindtap="toggle">{{show ? '隐藏' : '显示'}}</text>
+  <text class="mini" bindtap="copyKey">复制</text>
+  <view class="hint gap">只给你自己的助手，用来上传和修改行程。</view>
+  <button class="btn" bindtap="copyAssistant">复制给助手</button>
+  <view class="link" bindtap="skill">打开助手演示 ›</view>
+</view>
+<button class="btn text" bindtap="enter">进入行程</button>

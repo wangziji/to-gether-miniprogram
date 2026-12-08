@@ -1,0 +1,30 @@
+<view class="home">
+  <view class="head">
+    <text class="h1">我的行程</text>
+    <view class="av" style="background:{{meColor}}" bindtap="demo">{{meLetter}}</view>
+  </view>
+
+  <view class="empty" wx:if="{{empty}}">还没有行程。创建一次，或用领队给你的 CODE 加入。</view>
+
+  <block wx:for="{{sections}}" wx:key="title">
+    <view class="group" data-ended="{{item.ended}}" bindtap="toggleEnded">{{item.ended && !showEnded ? '▸ ' : item.ended ? '▾ ' : ''}}{{item.title}}</view>
+    <view class="card" wx:if="{{!item.ended || showEnded}}">
+      <view class="row {{t.gone ? 'gone' : ''}}" wx:for="{{item.trips}}" wx:for-item="t" wx:key="id" data-id="{{t.id}}" data-gone="{{t.gone}}" bindtap="open">
+        <view class="main">
+          <view class="title">{{t.alias}}</view>
+          <view class="sub" wx:if="{{t.sub}}">{{t.sub}}</view>
+        </view>
+        <view class="side" wx:if="{{!t.gone}}">
+          <text class="{{t.leader ? 'leader' : ''}}">{{t.leader ? '● 领队' : '成员'}}</text>
+          <text>{{t.count}}</text>
+          <text class="upd" wx:if="{{t.update}}">有更新</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="footer">
+    <button class="btn primary" bindtap="create">创建行程</button>
+    <button class="btn text" bindtap="code">用 CODE 加入</button>
+  </view>
+</view>

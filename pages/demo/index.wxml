@@ -1,0 +1,20 @@
+<view class="pad">
+  <view class="label">当前身份</view>
+  <picker mode="selector" range="{{identities}}" range-key="label" value="{{idIndex}}" bindchange="identity">
+    <view class="field">{{identities[idIndex].label}}</view>
+  </picker>
+  <view class="label">模拟时间</view>
+  <picker mode="selector" range="{{times}}" range-key="label" value="{{timeIndex}}" bindchange="time">
+    <view class="field">{{times[timeIndex].label}}</view>
+  </picker>
+  <view class="line">
+    <text>离线</text>
+    <switch checked="{{offline}}" bindchange="offline" />
+  </view>
+  <view class="label">澳大利亚示例模板</view>
+  <picker mode="selector" range="{{methods}}" value="{{methodIndex}}" bindchange="method">
+    <view class="field">{{methods[methodIndex]}}</view>
+  </picker>
+  <button class="btn" bindtap="reset">重置全部数据</button>
+  <view class="hint foot">点首页右上角头像可以回到这里。入境模板是示例，不代表真实规定。</view>
+</view>

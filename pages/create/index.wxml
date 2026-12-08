@@ -1,0 +1,18 @@
+<view class="pad">
+  <block wx:if="{{needNick}}">
+    <view class="label">怎么称呼你？可以跳过</view>
+    <input class="field" placeholder="同行的人会看到这个称呼" maxlength="12" value="{{nick}}" bindinput="nick" />
+    <view class="skip" bindtap="skip">跳过</view>
+  </block>
+  <view class="label">别名</view>
+  <input class="field" placeholder="例如：墨尔本圣诞" maxlength="20" value="{{alias}}" bindinput="alias" />
+  <view class="date">
+    <text>出发日期（可选）</text>
+    <picker mode="date" value="{{start}}" bindchange="start"><view class="picker">{{start || '选择'}}</view></picker>
+  </view>
+  <view class="date">
+    <text>返程日期（可选）</text>
+    <picker mode="date" value="{{end}}" start="{{start}}" bindchange="end"><view class="picker">{{end || '选择'}}</view></picker>
+  </view>
+  <button class="btn primary" disabled="{{!alias}}" bindtap="submit">创建</button>
+</view>

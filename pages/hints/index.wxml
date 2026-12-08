@@ -1,0 +1,23 @@
+<view class="empty" wx:if="{{empty}}">目前没有要补充的。</view>
+<block wx:for="{{groups}}" wx:key="title">
+  <view class="group">{{item.title}}</view>
+  <view class="card">
+    <view class="guide-line" wx:for="{{item.guides}}" wx:for-item="g" wx:key="gid" data-gid="{{g.gid}}" bindtap="guide">{{g.title}} ›</view>
+    <view class="hint-row" wx:for="{{item.rows}}" wx:for-item="h" wx:key="hid">
+      <view class="dot {{h.kind}}"></view>
+      <view class="hint-text" data-date="{{h.date}}" data-hid="{{h.hid}}" bindtap="back">
+        <view>{{h.text}}</view>
+        <view class="hint" wx:if="{{h.note}}">{{h.note}}</view>
+      </view>
+      <view class="dismiss" data-hid="{{h.hid}}" catchtap="dismiss">先这样</view>
+    </view>
+  </view>
+</block>
+<view class="group" wx:if="{{gone.length}}" bindtap="toggle">{{showGone ? '▾' : '▸'}} 已放下（{{gone.length}}）</view>
+<view class="card" wx:if="{{showGone}}">
+  <view class="hint-row" wx:for="{{gone}}" wx:key="hid">
+    <view class="hint-text">{{item.text}}</view>
+    <view class="dismiss" data-hid="{{item.hid}}" bindtap="restore">恢复</view>
+  </view>
+</view>
+<view class="hint foot">「先这样」只影响你自己看到的列表。补上材料并保存后，对应提示会自己消失。</view>

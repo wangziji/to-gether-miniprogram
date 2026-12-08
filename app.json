@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/trip/index",
+    "pages/guide/index",
+    "pages/hints/index",
+    "pages/members/index",
+    "pages/create/index",
+    "pages/created/index",
+    "pages/join/index",
+    "pages/edit/index",
+    "pages/docs/index",
+    "pages/skill/index",
+    "pages/demo/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "to-gether",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f5f7",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

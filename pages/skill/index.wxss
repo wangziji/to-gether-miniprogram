@@ -1,0 +1,11 @@
+.skill { height: 100vh; display: flex; flex-direction: column; background: #f6f7f9; }
+.pick { padding: 20rpx 32rpx; background: #ffffff; border-bottom: 1rpx solid #eceef1; }
+.log { flex: 1; padding: 24rpx; }
+.msg { display: flex; flex-direction: column; margin-bottom: 20rpx; }
+.msg.me { align-items: flex-end; }
+.bubble { max-width: 86%; padding: 16rpx 20rpx; border-radius: 16rpx; background: #ffffff; white-space: pre-wrap; line-height: 1.55; font-size: 28rpx; }
+.msg.me .bubble { background: #111111; color: #ffffff; }
+.file { font-size: 22rpx; color: #2f6fed; margin-bottom: 8rpx; }
+.quick { display: flex; flex-wrap: wrap; gap: 12rpx; padding: 16rpx 24rpx 40rpx; background: #ffffff; max-height: 40vh; overflow: auto; }
+.q { padding: 12rpx 20rpx; border: 1rpx solid #d9dce1; border-radius: 999rpx; font-size: 24rpx; background: #ffffff; }
+.q.primary { background: #111111; color: #ffffff; border-color: #111111; }

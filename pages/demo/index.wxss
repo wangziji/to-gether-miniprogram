@@ -1,0 +1,4 @@
+.label { margin: 28rpx 0 12rpx; color: #4b5563; font-size: 26rpx; }
+.line { display: flex; justify-content: space-between; align-items: center; margin-top: 32rpx; }
+.btn { margin: 48rpx 0 0; }
+.foot { margin-top: 24rpx; }

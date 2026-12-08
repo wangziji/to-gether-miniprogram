@@ -1,0 +1,51 @@
+<view class="guide" wx:if="{{!missing}}">
+  <view class="head">{{head}}</view>
+  <view class="card none" wx:if="{{none}}">{{noneText}}</view>
+  <view class="empty" wx:elif="{{empty}}">还没有出行人的护照。{{leader ? '把护照交给助手就能生成。' : ''}}</view>
+  <block wx:else>
+    <scroll-view class="tabs" scroll-x>
+      <view class="tab {{item.on ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="id" data-pid="{{item.id}}" bindtap="pick">{{item.name}}</view>
+    </scroll-view>
+    <view class="card block" wx:if="{{methodZh}}">
+      <view class="hint">办理方式</view>
+      <view class="strong">{{methodZh}}</view>
+      <view class="en">{{methodEn}}</view>
+      <view class="hint">示例模板，不代表真实入境规定</view>
+      <view class="url" wx:if="{{url}}" data-text="{{url}}" bindtap="copy">{{reviewed}} · 复制官方网址</view>
+    </view>
+    <view class="card block" wx:if="{{noTemplate}}">这个目的地还没有模板，办理方式以官方为准。字段仍给出中文和英文。</view>
+    <view class="card block">
+      <view class="hint">出示原件</view>
+      <view class="files">
+        <block wx:for="{{files}}" wx:key="name">
+          <view class="file" wx:if="{{item.file}}" data-file="{{item.file}}" data-locked="{{item.locked}}" bindtap="file">{{item.name}}</view>
+          <view class="hint" wx:else>{{item.name}}还没有</view>
+        </block>
+      </view>
+    </view>
+    <view class="card">
+      <view class="field" wx:for="{{fields}}" wx:key="key">
+        <view class="langs">
+          <view class="zh">{{item.zh}}</view>
+          <view class="en">{{item.en}}</view>
+          <view class="local" wx:if="{{item.local}}">{{item.local}}</view>
+          <view class="hint" wx:if="{{item.localMissing}}">当地语言还没有对照</view>
+        </view>
+        <view class="val">
+          <view class="{{item.miss ? 'miss' : ''}} {{item.masked ? 'masked' : ''}}" data-masked="{{item.masked}}" bindtap="masked">{{item.miss || item.value}}</view>
+          <view class="hint" wx:if="{{item.form}}">{{item.form}}</view>
+          <view class="hint">{{item.source}}</view>
+          <view class="hint blue" wx:if="{{item.fix}}">把护照交给助手就能补上</view>
+        </view>
+        <view class="mini" wx:if="{{item.copy}}" data-text="{{item.copy}}" bindtap="copy">复制</view>
+      </view>
+    </view>
+    <button class="btn primary" bindtap="copyAll">复制全部已填内容</button>
+    <view class="done" wx:if="{{canMark}}" bindtap="done">
+      <view class="box {{done ? 'on' : ''}}">{{done ? '✓' : ''}}</view>
+      <text>{{doneText}}</text>
+    </view>
+    <view class="disclaimer">这是对照填写的底稿，不会提交给海关或航空公司。复制出去的字段名使用表格上的语言。</view>
+  </block>
+</view>
+<view class="empty" wx:else>{{missing}}</view>

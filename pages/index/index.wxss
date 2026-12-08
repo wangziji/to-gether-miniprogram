@@ -1,0 +1,11 @@
+.home { padding-bottom: 240rpx; }
+.head { display: flex; align-items: center; justify-content: space-between; padding: 32rpx 40rpx 8rpx; }
+.row { display: flex; align-items: center; gap: 24rpx; padding: 28rpx 32rpx; border-top: 1rpx solid #eceef1; }
+.row:first-child { border-top: none; }
+.main { flex: 1; min-width: 0; }
+.title { font-size: 32rpx; font-weight: 600; }
+.sub { margin-top: 8rpx; font-size: 26rpx; color: #4b5563; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 6rpx; font-size: 24rpx; color: #4b5563; }
+.leader { color: #111111; font-weight: 600; }
+.upd { color: #2f6fed; }
+.gone { opacity: 0.45; }

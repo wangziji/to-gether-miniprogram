@@ -1,0 +1,11 @@
+<view class="empty" wx:if="{{gone}}">你的证件信息已经删除，或还没有对应的出行人。</view>
+<view wx:else>
+  <view class="card">
+    <view class="row"><text>姓名</text><text>{{name}}</text></view>
+    <view class="row"><text>护照号</text><text>{{passport}}</text></view>
+    <view class="row"><text>出生日期</text><text>{{birth}}</text></view>
+    <view class="row"><text>有效期至</text><text>{{expiry}}</text></view>
+  </view>
+  <view class="hint foot" wx:if="{{del}}">将于 {{del}} 自动删除。</view>
+  <button class="btn danger" bindtap="del">删除我的证件信息</button>
+</view>

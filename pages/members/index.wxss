@@ -1,0 +1,6 @@
+.mem-head { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 40rpx; }
+.row { display: flex; align-items: center; gap: 20rpx; padding: 24rpx 32rpx; border-top: 1rpx solid #eceef1; }
+.row:first-child { border-top: none; }
+.main { flex: 1; }
+.out { color: #e5484d; font-size: 26rpx; }
+.foot { padding: 24rpx 40rpx; }

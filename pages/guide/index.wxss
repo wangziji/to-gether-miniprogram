@@ -1,0 +1,23 @@
+.guide { padding-bottom: 48rpx; }
+.head { padding: 24rpx 32rpx 8rpx; color: #4b5563; }
+.tabs { white-space: nowrap; padding: 8rpx 24rpx 16rpx; }
+.tab { display: inline-block; margin-right: 16rpx; padding: 12rpx 24rpx; border-radius: 999rpx; background: #ffffff; border: 1rpx solid #d9dce1; }
+.tab.on { background: #111111; color: #ffffff; border-color: #111111; }
+.block { padding: 24rpx 32rpx; }
+.strong { font-weight: 600; margin-top: 8rpx; }
+.en { font-size: 24rpx; color: #4b5563; }
+.url { margin-top: 12rpx; color: #2f6fed; font-size: 24rpx; }
+.files { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 16rpx; }
+.file { padding: 12rpx 20rpx; border: 1rpx solid #d9dce1; border-radius: 16rpx; }
+.field { display: flex; gap: 16rpx; padding: 24rpx 32rpx; border-top: 1rpx solid #eceef1; }
+.langs { width: 230rpx; }
+.zh { font-weight: 600; }
+.local { color: #1d4fc4; font-size: 22rpx; }
+.val { flex: 1; }
+.miss { color: #9ca3af; }
+.blue { color: #2f6fed; }
+.done { display: flex; align-items: center; gap: 16rpx; margin: 24rpx 32rpx; }
+.box { width: 40rpx; height: 40rpx; border-radius: 50%; border: 3rpx solid #c3c7ce; text-align: center; line-height: 40rpx; color: #ffffff; }
+.box.on { background: #111111; border-color: #111111; }
+.disclaimer { margin: 16rpx 32rpx; font-size: 24rpx; color: #9ca3af; line-height: 1.6; }
+.none { padding: 32rpx; line-height: 1.6; }
