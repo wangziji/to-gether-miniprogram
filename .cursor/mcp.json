@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "weixin-docs": {
+      "type": "http",
+      "url": "https://developers.weixin.qq.com/doc/mcp"
+    }
+  }
+}

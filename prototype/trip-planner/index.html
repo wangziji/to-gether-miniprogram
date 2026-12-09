@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>to-gether 交互原型（PROTOTYPE）</title>
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="stage">
+    <aside class="console">
+      <div class="c-title">原型控制台</div>
+      <div class="c-desc">交互原型，数据都是模拟的，刷新页面会重置。</div>
+      <label class="c-field">当前身份<select id="c-me"></select></label>
+      <label class="c-field">模拟时间<select id="c-now"></select></label>
+      <div class="c-row">
+        <label class="c-check"><input type="checkbox" id="c-offline" /> 离线</label>
+        <button id="c-fail" class="c-btn">下一次请求失败</button>
+      </div>
+      <div class="c-field">模拟点开分享链接
+        <div class="c-inline"><input id="c-code" value="K7Q9MD" maxlength="8" /><button id="c-open" class="c-btn">打开</button></div>
+      </div>
+      <label class="c-field">澳大利亚示例模板
+        <select id="c-tpl">
+          <option value="arrival">落地填写入境卡</option>
+          <option value="online">出发前在线提交</option>
+          <option value="none">不需要入境卡</option>
+          <option value="missing">没有模板（显示入境资料卡）</option>
+        </select>
+      </label>
+      <button id="c-reset" class="c-btn block">重置全部数据</button>
+      <div class="c-sub">当前状态</div>
+      <div id="c-state" class="c-state"></div>
+      <div class="c-sub">可以试试</div>
+      <ul class="c-tips">
+        <li>以王小明进入「墨尔本圣诞」，看行程、地图和 13 条提示</li>
+        <li>切到「墨尔本落地当天」，再进行程：自动选中今天，指南卡在顶部</li>
+        <li>在右侧助手里补材料并保存，手机里出现「行程有更新」</li>
+        <li>切到小李或张三，看指南里护照号的遮挡差别</li>
+        <li>切到周周，用 H3M8TP 加入，或点上面的「打开」模拟分享链接</li>
+        <li>打开离线，再进入行程、勾清单、复制指南</li>
+      </ul>
+      <div class="c-note">入境模板和办理方式都是示例，不代表任何国家的真实入境规定。</div>
+    </aside>
+
+    <div class="phone" id="phone">
+      <div class="statusbar"><span id="sb-time">10:00</span><span class="sb-right">5G ▂▄▆ 100%</span></div>
+      <div class="navbar">
+        <button id="nav-left" class="nav-left" data-nav="back" hidden>‹</button>
+        <div id="nav-title" class="nav-title"></div>
+        <div class="capsule"><button data-nav="capsule-more" aria-label="更多">···</button><i></i><button data-nav="capsule-close" aria-label="关闭">◎</button></div>
+      </div>
+      <div class="page" id="page"></div>
+      <div class="overlay" id="overlay"></div>
+      <div class="toast-layer" id="toast"></div>
+    </div>
+
+    <aside class="skill">
+      <div class="skill-head">
+        <div><b>领队的助手</b><small>skill 对话模拟</small></div>
+        <select id="skill-trip" aria-label="选择行程"></select>
+      </div>
+      <div class="skill-log" id="skill-log"></div>
+      <div class="skill-quick" id="skill-quick"></div>
+    </aside>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages-entry.js"></script>
+  <script src="js/pages-plan.js"></script>
+  <script src="js/pages-trip.js"></script>
+  <script src="js/pages-more.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/console.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
