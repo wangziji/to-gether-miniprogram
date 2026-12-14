@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "02 · 团队与子行程交互流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "邀请操作"
+    },
+    {
+      "id": "service",
+      "label": "权限与行程"
+    },
+    {
+      "id": "exception",
+      "label": "撤销与隔离",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "new",
+    "send",
+    "accept",
+    "see",
+    "leave",
+    "revoke"
+  ],
+  "nodes": [
+    {
+      "id": "new",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "创建或选中行程",
+      "sublabel": "主行程 / 子行程"
+    },
+    {
+      "id": "send",
+      "lane": "person",
+      "col": 1,
+      "type": "frontend",
+      "label": "发送邀请",
+      "sublabel": "指定目标行程"
+    },
+    {
+      "id": "accept",
+      "lane": "service",
+      "col": 2,
+      "type": "security",
+      "label": "核验后接受",
+      "sublabel": "重复接受仍是一人"
+    },
+    {
+      "id": "see",
+      "lane": "service",
+      "col": 3,
+      "type": "backend",
+      "label": "显示目标时间线",
+      "sublabel": "按当次身份读取"
+    },
+    {
+      "id": "leave",
+      "lane": "service",
+      "col": 4,
+      "type": "frontend",
+      "label": "退出或移出",
+      "sublabel": "先显示影响范围"
+    },
+    {
+      "id": "revoke",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "label": "收回访问",
+      "sublabel": "处理关联子行程"
+    }
+  ],
+  "edges": [
+    {
+      "from": "new",
+      "to": "send",
+      "label": "生成 CODE",
+      "role": "main"
+    },
+    {
+      "from": "send",
+      "to": "accept",
+      "label": "打开邀请",
+      "role": "main"
+    },
+    {
+      "from": "accept",
+      "to": "see",
+      "label": "加入成功",
+      "role": "main"
+    },
+    {
+      "from": "see",
+      "to": "leave",
+      "label": "管理成员",
+      "role": "main"
+    },
+    {
+      "from": "leave",
+      "to": "revoke",
+      "label": "撤销授权",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "未受邀的子行程",
+      "items": [
+        "主行程只给冲突时的「另有安排」，不返回子行程链接或地点。"
+      ]
+    }
+  ]
+}

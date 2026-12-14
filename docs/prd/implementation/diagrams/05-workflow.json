@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "05 · 行前与入境指南交互流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "行前安排"
+    },
+    {
+      "id": "service",
+      "label": "指南校验"
+    },
+    {
+      "id": "exception",
+      "label": "无模板处理",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "day",
+    "event",
+    "template",
+    "access",
+    "guide"
+  ],
+  "nodes": [
+    {
+      "id": "day",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "打开落地当天",
+      "sublabel": "查看确认单与提示"
+    },
+    {
+      "id": "event",
+      "lane": "person",
+      "col": 1,
+      "type": "backend",
+      "label": "选择本次入境",
+      "sublabel": "主行程 / 子行程"
+    },
+    {
+      "id": "template",
+      "lane": "service",
+      "col": 2,
+      "type": "database",
+      "label": "查目的地模板",
+      "sublabel": "来源与核对时间"
+    },
+    {
+      "id": "access",
+      "lane": "service",
+      "col": 3,
+      "type": "security",
+      "label": "核验证件权限",
+      "sublabel": "仅本人或保管者"
+    },
+    {
+      "id": "guide",
+      "lane": "service",
+      "col": 4,
+      "type": "frontend",
+      "label": "查看或复制字段",
+      "sublabel": "只供对照，不提交"
+    },
+    {
+      "id": "general",
+      "lane": "exception",
+      "col": 2,
+      "type": "frontend",
+      "label": "入境资料卡",
+      "sublabel": "以官方办理方式为准"
+    }
+  ],
+  "edges": [
+    {
+      "from": "day",
+      "to": "event",
+      "label": "选择入境",
+      "role": "main"
+    },
+    {
+      "from": "event",
+      "to": "template",
+      "label": "匹配地区",
+      "role": "main"
+    },
+    {
+      "from": "template",
+      "to": "access",
+      "label": "有模板",
+      "role": "main"
+    },
+    {
+      "from": "access",
+      "to": "guide",
+      "label": "受权取值",
+      "role": "main"
+    },
+    {
+      "from": "template",
+      "to": "general",
+      "label": "未维护",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "无模板仍可用",
+      "items": [
+        "资料卡沿用同一字段权限与来源标注，不推断入境政策。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>to-gather · 逐条需求评审</title>
+  <style>/* REVIEW_CSS */</style>
+</head>
+<body>
+  <header class="top">
+    <button id="menu" aria-label="需求目录" aria-controls="library">☰</button>
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#126a58"/><path d="M7 12h18M13 7v13q0 5 6 4l4-2M21 8l4 4-4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>to-gather</div>
+    <span class="book">需求评审</span>
+    <span class="right-count" id="counter"></span>
+    <button id="previous" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button>
+  </header>
+  <div class="layout">
+    <aside id="library">
+      <div class="filter"><label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="search" placeholder="搜索编号或需求…" aria-label="搜索需求"></label>
+      <div class="sectionline"><span id="count"></span><button id="clear">清空搜索</button></div></div>
+      <nav id="catalog" aria-label="全部需求"></nav>
+    </aside>
+    <main id="reader">
+      <article id="article"></article>
+    </main>
+    <aside class="simulation" aria-label="并排小程序演示">
+      <div class="tools"><strong>小程序预览</strong><span>本地模拟</span><button id="reset">↻ 重置</button></div>
+      <div id="phone">
+        <div class="status"><b>9:41</b><svg width="60" height="14" viewBox="0 0 60 14" fill="#182320" aria-hidden="true"><path d="M0 12V9h3v3m2 0V7h3v5m2 0V5h3v7m2 0V2h3v10M21 4q8-6 16 0l-8 9z"/><rect x="40" y="2" width="17" height="10" rx="2" stroke="#182320" fill="none"/><path d="M42 4h13v6H42zM58 5h2v4h-2z"/></svg></div>
+        <div class="app-title"><span id="app-title"></span><span class="capsule" aria-hidden="true">•••　◉</span></div>
+        <div id="screen"></div>
+        <div class="home-indicator"></div>
+      </div>
+      <div class="feedback" role="status" aria-live="polite"><strong id="now"></strong><span id="message"></span></div>
+    </aside>
+  </div>
+  <dialog id="zoom"><header><b id="zoom-title"></b><button id="close-zoom">关闭 ✕</button></header><div id="zoom-content"></div></dialog>
+  <script>/* REVIEW_JS */</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "04 · 地图、清单与提醒交互流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "行程页面"
+    },
+    {
+      "id": "service",
+      "label": "日期与列表"
+    },
+    {
+      "id": "exception",
+      "label": "降级与隐私",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "enter",
+    "day",
+    "list",
+    "place",
+    "wx"
+  ],
+  "nodes": [
+    {
+      "id": "enter",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "打开行程",
+      "sublabel": "有缓存先显示"
+    },
+    {
+      "id": "day",
+      "lane": "person",
+      "col": 1,
+      "type": "frontend",
+      "label": "切换全程或某天",
+      "sublabel": "按当地日期"
+    },
+    {
+      "id": "list",
+      "lane": "service",
+      "col": 2,
+      "type": "frontend",
+      "label": "显示地图与列表",
+      "sublabel": "缺坐标保留文字"
+    },
+    {
+      "id": "place",
+      "lane": "service",
+      "col": 3,
+      "type": "frontend",
+      "label": "点目的地导航",
+      "sublabel": "只在坐标有效时"
+    },
+    {
+      "id": "wx",
+      "lane": "service",
+      "col": 4,
+      "type": "external",
+      "label": "微信地图选择",
+      "sublabel": "按设备能力返回"
+    },
+    {
+      "id": "offline",
+      "lane": "exception",
+      "col": 2,
+      "type": "security",
+      "label": "离线只读",
+      "sublabel": "快照不含证件"
+    }
+  ],
+  "edges": [
+    {
+      "from": "enter",
+      "to": "day",
+      "label": "查看安排",
+      "role": "main"
+    },
+    {
+      "from": "day",
+      "to": "list",
+      "label": "切换日期",
+      "role": "main"
+    },
+    {
+      "from": "list",
+      "to": "place",
+      "label": "选择地点",
+      "role": "main"
+    },
+    {
+      "from": "place",
+      "to": "wx",
+      "label": "打开导航",
+      "role": "main"
+    },
+    {
+      "from": "list",
+      "to": "offline",
+      "label": "断网",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "平行任务",
+      "items": [
+        "清单按人勾选；缺口「先这样」只影响自己。在线更新由用户点击。"
+      ]
+    }
+  ]
+}

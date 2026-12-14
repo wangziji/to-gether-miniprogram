@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "05 · 一次入境指南状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "planned",
+      "type": "start",
+      "label": "暂无入境事件",
+      "sublabel": "只展示行前信息",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "known",
+      "type": "active",
+      "label": "识别实际入境",
+      "sublabel": "经停需单独判定",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "matched",
+      "type": "decision",
+      "label": "模板或资料卡就绪",
+      "sublabel": "字段有来源",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "ready",
+      "type": "active",
+      "label": "按权限阅读",
+      "sublabel": "受权用户才见证件值",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "closed",
+      "type": "success",
+      "label": "已归档清理",
+      "sublabel": "删除指南引用",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "partial",
+      "type": "waiting",
+      "label": "字段待补充",
+      "sublabel": "仍可读，允许稍后更新",
+      "lane": "events",
+      "col": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "matched",
+      "to": "partial",
+      "label": "字段缺失",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "独立归档",
+      "items": [
+        "返程后清理本趟指南和证件引用，不删除账号证件库。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "07 · 消费记录与回顾分享流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "团员共同记录"
+    },
+    {
+      "id": "service",
+      "label": "生成归档内容"
+    },
+    {
+      "id": "exception",
+      "label": "分享检查",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "expense",
+    "split",
+    "report",
+    "confirm"
+  ],
+  "nodes": [
+    {
+      "id": "expense",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "随时记一笔",
+      "sublabel": "金额与币种"
+    },
+    {
+      "id": "split",
+      "lane": "person",
+      "col": 1,
+      "type": "frontend",
+      "label": "全员或指定均摊",
+      "sublabel": "预览分摊人数"
+    },
+    {
+      "id": "report",
+      "lane": "service",
+      "col": 2,
+      "type": "database",
+      "label": "查看返程报表",
+      "sublabel": "按币种和版本"
+    },
+    {
+      "id": "confirm",
+      "lane": "service",
+      "col": 3,
+      "type": "security",
+      "label": "确认当前版本",
+      "sublabel": "更新后重新确认"
+    },
+    {
+      "id": "review",
+      "lane": "service",
+      "col": 4,
+      "type": "frontend",
+      "label": "预览行程回顾",
+      "sublabel": "只含可见项目"
+    },
+    {
+      "id": "share",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "label": "预览后发出",
+      "sublabel": "过滤证件与位置"
+    }
+  ],
+  "edges": [
+    {
+      "from": "expense",
+      "to": "split",
+      "label": "录入消费",
+      "role": "main"
+    },
+    {
+      "from": "split",
+      "to": "report",
+      "label": "写入报表",
+      "role": "main"
+    },
+    {
+      "from": "report",
+      "to": "confirm",
+      "label": "编辑并确认",
+      "role": "main"
+    },
+    {
+      "from": "report",
+      "to": "review",
+      "label": "独立回顾",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "review",
+      "to": "share",
+      "label": "选分享渠道",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "消费与回顾彼此独立",
+      "items": [
+        "确认报表不公开回顾，也不会产生付款、收款或结算。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "type": "workflow",
+    "spec": "01-workflow.json",
+    "html": "01-workflow.html",
+    "specification": {
+      "sha256": "dd24b4f9f43781329c581f9b2d3cc886f7bd6c66fd8cfeec8628584fc9439eac",
+      "bytes": 2016
+    },
+    "artifact": {
+      "sha256": "9bca62b238ab5489e3cdea18cb840083d52f4ee56e8ff7a04feca9c090ea7365",
+      "bytes": 721773
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "02-workflow.json",
+    "html": "02-workflow.html",
+    "specification": {
+      "sha256": "24e040012267d173f2ad6fbb6d60d22c2f4ad97bab5ba3f1c2fb23376297244d",
+      "bytes": 2381
+    },
+    "artifact": {
+      "sha256": "cc2b2252baa6307c61c1fd05fd70d90ed441fcb91679ee52e689a08a0dcacc02",
+      "bytes": 721043
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "03-workflow.json",
+    "html": "03-workflow.html",
+    "specification": {
+      "sha256": "3073d3b4349d1c7bdbf30c1eaae6297bab3177bddd3bda9e3c6341bc1a130107",
+      "bytes": 2414
+    },
+    "artifact": {
+      "sha256": "538642f079ced6eb506a49cffb2c72cdfc0dc5245396993b750383e99663d26e",
+      "bytes": 721360
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "04-workflow.json",
+    "html": "04-workflow.html",
+    "specification": {
+      "sha256": "c69c473350570fe2ec172fca2e681b3ea0d29d559c81d55f00cb4b7f3d771b91",
+      "bytes": 2383
+    },
+    "artifact": {
+      "sha256": "a870f99fbf9f83fb6ade37dd070974de370bb6017394ffe8f04250adae5cafe2",
+      "bytes": 721388
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "05-workflow.json",
+    "html": "05-workflow.html",
+    "specification": {
+      "sha256": "613be26ca5cfd2e3146fffca419360d9cd74898a941737050968756ed6041b1a",
+      "bytes": 2432
+    },
+    "artifact": {
+      "sha256": "493fd90dd063973c4f975986abb86fa4838367d18a826e18752bd9db60093321",
+      "bytes": 721618
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "06-workflow.json",
+    "html": "06-workflow.html",
+    "specification": {
+      "sha256": "2e4a7dec59602fda6609be2b0b350995193d4cbf69a53b33322af2609e6cf3c0",
+      "bytes": 2452
+    },
+    "artifact": {
+      "sha256": "5b367394657cb38e993c8148a38ced42a1a3db5aff0cf69eb58200edfe09ac33",
+      "bytes": 722000
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "workflow",
+    "spec": "07-workflow.json",
+    "html": "07-workflow.html",
+    "specification": {
+      "sha256": "54dfa1a5646e4e6ecd4028eba6bd6c9552f7f1ae4a01fb58d2b3ca9128c7f6d7",
+      "bytes": 2449
+    },
+    "artifact": {
+      "sha256": "356eeeaa056db30c4cebbd6ef6afda245634c9d85f9bd9d191b5094da0906be2",
+      "bytes": 721369
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "01-lifecycle.json",
+    "html": "01-lifecycle.html",
+    "specification": {
+      "sha256": "91e90006f4c14dbb5bbd4b9f08421c3c8637e0bbf9735810d8510c08c9688534",
+      "bytes": 1895
+    },
+    "artifact": {
+      "sha256": "227ac9686107d393d255b2175db0889fd894e95cbdb03ee3e1720a2f55679573",
+      "bytes": 719018
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "02-lifecycle.json",
+    "html": "02-lifecycle.html",
+    "specification": {
+      "sha256": "af0844ef3396b15122f721dc60507ea58e98375f91ebd50a23faeac244075f1b",
+      "bytes": 1905
+    },
+    "artifact": {
+      "sha256": "debece59a856ed6d39cf772578436787e1e3566d93b7597945c8683a2dae8ce0",
+      "bytes": 719031
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "03-lifecycle.json",
+    "html": "03-lifecycle.html",
+    "specification": {
+      "sha256": "ea2ad80e7e982da13117450bb3b7b8b84c1a01b361696e73280823e3caaaa3ff",
+      "bytes": 2344
+    },
+    "artifact": {
+      "sha256": "5c840051f0e2631e5572db8ad818ccda9adc3379f538b66b4fd417b956c0785b",
+      "bytes": 721742
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "04-lifecycle.json",
+    "html": "04-lifecycle.html",
+    "specification": {
+      "sha256": "e01a030739180c13697cfe072117258cb6fdc601f4d3bece42f82c230735e94d",
+      "bytes": 1877
+    },
+    "artifact": {
+      "sha256": "fdc95d0466773732f6e3daf1facb08d5951a4b30ca255cf37d7ca3110049560e",
+      "bytes": 719009
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "05-lifecycle.json",
+    "html": "05-lifecycle.html",
+    "specification": {
+      "sha256": "867ca5baa0424a2fa54f9356a7bf6dcecba28a33300c2e30a0ee64b76b03f89f",
+      "bytes": 1906
+    },
+    "artifact": {
+      "sha256": "c22b8fcfee965e79e42f1450d3ca96dec75583c68d1a96ed01a8226d7b008fe9",
+      "bytes": 719090
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "06-lifecycle.json",
+    "html": "06-lifecycle.html",
+    "specification": {
+      "sha256": "7000ddce3a2d9a3ad8d8a9429cfb92142a96def49f1d961fab676a96c46e77c4",
+      "bytes": 2026
+    },
+    "artifact": {
+      "sha256": "ab2f64a387823a223dd1dbdc3642ba81b7c2598a4c4b8012dfea8aba28018157",
+      "bytes": 719663
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  },
+  {
+    "type": "lifecycle",
+    "spec": "07-lifecycle.json",
+    "html": "07-lifecycle.html",
+    "specification": {
+      "sha256": "c9af167db4b114853b26cadc062a1a1bb6538ce1127c8b1e3cd11d622b2c50a1",
+      "bytes": 1850
+    },
+    "artifact": {
+      "sha256": "9e28bdcc45a36dd9c5ca94d0aaa273568b047647a8e34f50421ab4bc0319b553",
+      "bytes": 718874
+    },
+    "validation": "9/9 showcase, 0 errors, 0 warnings"
+  }
+]

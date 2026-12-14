@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": { "title": "01 · 账号与证件交互流程", "locale": "zh-CN", "quality_profile": "showcase" },
+  "lanes": [
+    { "id": "person", "label": "用户选择" },
+    { "id": "service", "label": "服务校验" },
+    { "id": "rights", "label": "权利处置", "variant": "exception" }
+  ],
+  "mainPath": ["enter", "privacy", "verify", "save", "use"],
+  "nodes": [
+    { "id": "enter", "lane": "person", "col": 0, "type": "frontend", "label": "打开证件页", "sublabel": "登录后仍可跳过录入" },
+    { "id": "privacy", "lane": "person", "col": 1, "type": "security", "label": "阅读用途并授权", "sublabel": "本人 / 成人受托 / 监护" },
+    { "id": "verify", "lane": "service", "col": 2, "type": "security", "label": "核验权限", "sublabel": "只处理所需字段" },
+    { "id": "save", "lane": "service", "col": 3, "type": "database", "label": "保存私有证件", "sublabel": "原图默认不留存" },
+    { "id": "use", "lane": "service", "col": 4, "type": "backend", "label": "供授权指南取值", "sublabel": "其他角色无证件字段" },
+    { "id": "drop", "lane": "rights", "col": 4, "type": "security", "label": "撤销或删除", "sublabel": "断开引用与附件访问" }
+  ],
+  "edges": [
+    { "from": "enter", "to": "privacy", "label": "用户录入", "role": "main" },
+    { "from": "privacy", "to": "verify", "label": "确认用途", "role": "main" },
+    { "from": "verify", "to": "save", "label": "核验通过", "role": "main" },
+    { "from": "save", "to": "use", "label": "选入此行程", "role": "main" },
+    { "from": "use", "to": "drop", "label": "请求清理", "role": "branch", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "独立使用", "items": ["拒绝录入证件，仍可以查看和加入普通行程。"] },
+    { "dot": "rose", "title": "权限边界", "items": ["证件本人和授权保管者读取；领队不因角色获得权限。"] }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "07 · 消费报表状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "type": "start",
+      "label": "记录消费",
+      "sublabel": "行程成员可录入",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "live",
+      "type": "active",
+      "label": "当前报表",
+      "sublabel": "按币种查看",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "returned",
+      "type": "decision",
+      "label": "返程待确认",
+      "sublabel": "展示当前版本",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "ready",
+      "type": "active",
+      "label": "确认当前版",
+      "sublabel": "记录确认版本",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "confirmed",
+      "type": "success",
+      "label": "已确认",
+      "sublabel": "不产生结算",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "modified",
+      "type": "waiting",
+      "label": "修改后待确认",
+      "sublabel": "回到最新版本",
+      "lane": "events",
+      "col": 1
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "modified",
+      "label": "同时有修改",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "历史确认",
+      "items": [
+        "新版本不能继承旧确认；行后回顾分享是独立流程。"
+      ]
+    }
+  ]
+}

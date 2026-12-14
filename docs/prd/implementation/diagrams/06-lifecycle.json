@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "06 · 位置快照共享状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "off",
+      "type": "start",
+      "label": "共享关闭",
+      "sublabel": "没有采集与读取",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "configured",
+      "type": "active",
+      "label": "已选共享范围",
+      "sublabel": "等授权或打开",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "waiting",
+      "type": "decision",
+      "label": "等待前台定位",
+      "sublabel": "不猜测位置",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "current",
+      "type": "active",
+      "label": "最新快照可用",
+      "sublabel": "仅授权人能读",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "closed",
+      "type": "success",
+      "label": "已撤销",
+      "sublabel": "旧快照不可读",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "noFix",
+      "type": "failure",
+      "label": "没有有效位置",
+      "sublabel": "系统拒绝或信号不足",
+      "lane": "events",
+      "col": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "noFix",
+      "label": "无有效定位",
+      "labelDy": 27,
+      "variant": "security"
+    },
+    {
+      "from": "noFix",
+      "to": "configured",
+      "label": "再次打开",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "最小记录",
+      "items": [
+        "重新打开且仍授权才更新。仅留最新快照，不保存轨迹。"
+      ]
+    }
+  ]
+}

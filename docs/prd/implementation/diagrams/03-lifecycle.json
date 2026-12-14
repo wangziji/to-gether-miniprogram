@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "03 · 单条日程改动状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "ingested",
+      "type": "start",
+      "label": "已接收",
+      "sublabel": "来源可追溯",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "ready",
+      "type": "active",
+      "label": "可提交",
+      "sublabel": "必要字段已核对",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "pending",
+      "type": "decision",
+      "label": "待决定",
+      "sublabel": "当前行程领队",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "checked",
+      "type": "active",
+      "label": "校验写入",
+      "sublabel": "再查权限和版本",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "applied",
+      "type": "success",
+      "label": "已生效",
+      "sublabel": "写入一项并增版本",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "rejected",
+      "type": "failure",
+      "label": "已拒绝",
+      "sublabel": "当前条结束，不写日程",
+      "lane": "events",
+      "col": 0
+    },
+    {
+      "id": "conflict",
+      "type": "waiting",
+      "label": "冲突待调整",
+      "sublabel": "仅更新这一条的依据",
+      "lane": "events",
+      "col": 1
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "rejected",
+      "label": "领队拒绝",
+      "labelDy": 27,
+      "variant": "security"
+    },
+    {
+      "from": "checked",
+      "to": "conflict",
+      "label": "版本不符",
+      "labelDy": 27,
+      "variant": "security"
+    },
+    {
+      "from": "conflict",
+      "to": "pending",
+      "label": "重新提交",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "逐项独立",
+      "items": [
+        "拒绝保持原日程；冲突只重审本条。明确的领队操作可直接应用。"
+      ]
+    }
+  ]
+}
