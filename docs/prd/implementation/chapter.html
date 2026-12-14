@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>to-gather · 交互验收工作台</title>
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#01"><span class="mark" aria-hidden="true">t</span> to-gather<span class="brand-sep">/</span><span class="edition">交互验收</span></a>
+    <div class="mast-actions"><span class="demo-label">合成数据 · 无外部调用</span><a href="./README.md">PRD 索引</a></div>
+  </header>
+  <div class="desk">
+    <aside class="nav-rail">
+      <p class="eyebrow">体验目录</p>
+      <nav id="module-nav" aria-label="需求切片"></nav>
+    </aside>
+    <main>
+      <div id="module-header" class="module-header"></div>
+      <div class="workbench">
+        <div class="device" aria-label="微信小程序交互演示">
+          <div class="device-bar"><span>9:41</span><span>微信小程序 · 演示</span><span aria-hidden="true">●</span></div>
+          <div id="screen"></div>
+        </div>
+        <aside class="control-rail" aria-label="验收工具">
+          <div id="controls"></div>
+          <div class="trace">
+            <h2>操作结果</h2>
+            <p id="result" role="status" aria-live="polite">选择一个操作，查看状态变化。</p>
+          </div>
+          <div id="resources"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

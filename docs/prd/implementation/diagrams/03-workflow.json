@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "03 · 材料导入与逐条决定",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "提供材料"
+    },
+    {
+      "id": "service",
+      "label": "改动判定"
+    },
+    {
+      "id": "exception",
+      "label": "例外处理",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "source",
+    "parse",
+    "split",
+    "judge",
+    "apply"
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "提供材料",
+      "sublabel": "对话 / 邮件 / 插件"
+    },
+    {
+      "id": "parse",
+      "lane": "person",
+      "col": 1,
+      "type": "backend",
+      "label": "识别并核验来源",
+      "sublabel": "不确定需核对"
+    },
+    {
+      "id": "split",
+      "lane": "service",
+      "col": 2,
+      "type": "backend",
+      "label": "拆成单条改动",
+      "sublabel": "新增 / 修改 / 删除"
+    },
+    {
+      "id": "judge",
+      "lane": "service",
+      "col": 3,
+      "type": "security",
+      "label": "目标领队决定",
+      "sublabel": "按行程及角色校验"
+    },
+    {
+      "id": "apply",
+      "lane": "service",
+      "col": 4,
+      "type": "database",
+      "label": "单条生效",
+      "sublabel": "其他改动保持原状"
+    },
+    {
+      "id": "retry",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "label": "冲突待调整",
+      "sublabel": "保留已生效版本"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "parse",
+      "label": "验证来源",
+      "role": "main"
+    },
+    {
+      "from": "parse",
+      "to": "split",
+      "label": "准备改动",
+      "role": "main"
+    },
+    {
+      "from": "split",
+      "to": "judge",
+      "label": "提交一条",
+      "role": "main"
+    },
+    {
+      "from": "judge",
+      "to": "apply",
+      "label": "通过",
+      "role": "main"
+    },
+    {
+      "from": "judge",
+      "to": "retry",
+      "label": "版本不符",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "领队直接改动",
+      "items": [
+        "领队明确发起的该条直接应用；仅上传材料、模型建议或读不清不写入。"
+      ]
+    }
+  ]
+}

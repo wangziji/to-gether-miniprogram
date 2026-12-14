@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "02 · 邀请与成员状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "created",
+      "type": "start",
+      "label": "行程已创建",
+      "sublabel": "主行程与团队同时建",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "open",
+      "type": "active",
+      "label": "邀请有效",
+      "sublabel": "待对方打开",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "participant",
+      "type": "decision",
+      "label": "正在验证邀请",
+      "sublabel": "核对当前 CODE",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "changing",
+      "type": "active",
+      "label": "已加入",
+      "sublabel": "退出前显示级联影响",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "removed",
+      "type": "success",
+      "label": "访问已撤销",
+      "sublabel": "关联授权失效",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "bad",
+      "type": "failure",
+      "label": "邀请失效",
+      "sublabel": "重置、满员或行程删除",
+      "lane": "events",
+      "col": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "participant",
+      "to": "bad",
+      "label": "校验失败",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "两种状态独立",
+      "items": [
+        "重置 CODE 使原邀请失效，不移出已有成员；退出才撤销成员资格。"
+      ]
+    }
+  ]
+}

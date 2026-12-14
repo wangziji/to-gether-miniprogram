@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "06 · 行中报平安与位置交互流程",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "person",
+      "label": "主动操作"
+    },
+    {
+      "id": "service",
+      "label": "授权检查"
+    },
+    {
+      "id": "exception",
+      "label": "送达方式",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "pick",
+    "validate",
+    "write",
+    "notify"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "person",
+      "col": 0,
+      "type": "frontend",
+      "label": "打开行中工具",
+      "sublabel": "查目的地或紧急联系"
+    },
+    {
+      "id": "pick",
+      "lane": "person",
+      "col": 1,
+      "type": "frontend",
+      "label": "选择收件人",
+      "sublabel": "只选已授权的人"
+    },
+    {
+      "id": "validate",
+      "lane": "service",
+      "col": 2,
+      "type": "security",
+      "label": "复核接收权限",
+      "sublabel": "不附带默认位置"
+    },
+    {
+      "id": "write",
+      "lane": "service",
+      "col": 3,
+      "type": "database",
+      "label": "生成应用内消息",
+      "sublabel": "重复提交不重发"
+    },
+    {
+      "id": "notify",
+      "lane": "service",
+      "col": 4,
+      "type": "external",
+      "label": "按可用订阅通知",
+      "sublabel": "没有订阅也能查看"
+    },
+    {
+      "id": "fallback",
+      "lane": "exception",
+      "col": 4,
+      "type": "frontend",
+      "label": "应用内查看",
+      "sublabel": "卡片仍校验收件人"
+    }
+  ],
+  "edges": [
+    {
+      "from": "open",
+      "to": "pick",
+      "label": "主动选择",
+      "role": "main"
+    },
+    {
+      "from": "pick",
+      "to": "validate",
+      "label": "确认发送",
+      "role": "main"
+    },
+    {
+      "from": "validate",
+      "to": "write",
+      "label": "授权有效",
+      "role": "main"
+    },
+    {
+      "from": "write",
+      "to": "notify",
+      "label": "有订阅",
+      "role": "main"
+    },
+    {
+      "from": "notify",
+      "to": "fallback",
+      "label": "无订阅或失败",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "位置是独立权限",
+      "items": [
+        "仅共享开启且前台打开时更新一份快照；撤销后旧位置不可读。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "01 · 证件使用状态",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "主要状态"
+    },
+    {
+      "id": "events",
+      "label": "边界状态"
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "type": "start",
+      "label": "未录入",
+      "sublabel": "没有必要信息",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "consent",
+      "type": "active",
+      "label": "待授权",
+      "sublabel": "确认本人或代管资格",
+      "lane": "main",
+      "col": 1,
+      "step": "02"
+    },
+    {
+      "id": "private",
+      "type": "decision",
+      "label": "已保存",
+      "sublabel": "私有且可跨行程复用",
+      "lane": "main",
+      "col": 2,
+      "step": "03"
+    },
+    {
+      "id": "linked",
+      "type": "active",
+      "label": "本次已选用",
+      "sublabel": "仅限目标行程",
+      "lane": "main",
+      "col": 3,
+      "step": "04"
+    },
+    {
+      "id": "closed",
+      "type": "success",
+      "label": "已撤销或清理",
+      "sublabel": "关闭受影响的访问",
+      "lane": "main",
+      "col": 4,
+      "step": "05"
+    },
+    {
+      "id": "expired",
+      "type": "neutral",
+      "label": "已过期",
+      "sublabel": "仍可选用并提醒更新",
+      "lane": "events",
+      "col": 0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "private",
+      "to": "expired",
+      "label": "检测到期",
+      "labelDy": 27,
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "过期不是删除",
+      "items": [
+        "取消本次选用只断开本次引用；注销或撤回按数据保留政策处理。"
+      ]
+    }
+  ]
+}
